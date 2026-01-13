@@ -1,177 +1,224 @@
-# Zorion Salon ERP - Ahmedabad
+# Zorion Salon ERP
 
-**Modern Enterprise Resource Planning System for Zorion Salon**
+A modern, offline-first salon management system built with Nuxt 3, PostgreSQL, and PWA capabilities.
 
-Built with Laravel 11 + FilamentPHP 4, tailored specifically for salon operations in Ahmedabad with **NO GST** compliance.
+## Features
 
----
+✨ **Modern Stack**
+- Nuxt 3 with Vue 3 Composition API
+- TypeScript for type safety
+- PostgreSQL database with Prisma ORM
+- Tailwind CSS for beautiful UI
+- PWA with offline-first architecture
 
-## 🎯 Salon-Specific Features
+🔐 **Authentication & Authorization**
+- JWT-based authentication
+- Role-based access control (Admin, Stylist, Receptionist)
+- Secure password hashing with bcrypt
 
-### Core Modules
-- **✂️ Service Management**: 17 pre-loaded services (haircuts, coloring, treatments, styling, makeup, nails)
-- **📅 Appointment Booking**: Complete booking system with stylist assignment
-- **👤 Customer Management**: Track visits, loyalty points, and spending history  
-- **💇 Stylist Management**: Commission tracking, specializations, ratings
-- **💰 Billing System**: Invoice generation WITHOUT GST (prices in ₹ INR)
+📱 **Core Features**
+- **Appointments**: Book and manage appointments with conflict detection
+- **Customers**: Complete customer database with history
+- **Services**: Service catalog with pricing (INR)
+- **Invoices**: Auto-generated invoices with payment tracking
+- **Staff**: Manage team members with commission rates
+- **Inventory**: Track products and low stock alerts
 
-### Business Features
-- **Customer Loyalty**: Automatic points (₹100 = 1 point)
-- **VIP Detection**: Auto-tag customers with 10+ visits or ₹10,000+ spent
-- **Stylist Commission**: Configurable commission percentages
-- **Appointment Status**: Pending → Confirmed → In Progress → Completed
-- **Payment Methods**: Cash, Card, UPI
+💰 **Business Features**
+- INR currency (no GST calculations)
+- Commission tracking for stylists
+- Payment methods: Cash, Card, UPI
+- Service duration-based scheduling
 
----
+## Prerequisites
 
-## 🏗️ Architecture Improvements
+- Node.js 18+ and npm
+- PostgreSQL 14+ database
 
-### Enterprise Patterns
-✅ **Repository Pattern**: Clean data access layer with caching  
-✅ **Service Layer**: Business logic separation with transactions  
-✅ **DTOs**: Type-safe data transfer with readonly properties  
-✅ **Action Classes**: Single-purpose operations  
+## Installation
 
-### Code Quality
-✅ **PHPStan Level 8**: Maximum static analysis  
-✅ **Pest Testing**: Modern testing framework (13 tests)  
-✅ **Laravel Pint**: Consistent code formatting  
-✅ **Strict Types**: PHP 8.2+ features throughout  
+### 1. Clone the repository
 
-### Security
-✅ **Rate Limiting**: Per-user and per-IP protection  
-✅ **Security Headers**: XSS, clickjacking prevention  
-✅ **Input Sanitization**: Automatic SQL injection protection  
-
-### Performance
-✅ **Database Indexes**: Optimized queries on all tables  
-✅ **Repository Caching**: Configurable TTL per repository  
-✅ **Eager Loading**: N+1 query prevention  
-
----
-
-## 📦 Installation
-
-### 1. Install Dependencies
 ```bash
-composer install
+git clone <your-repo-url>
+cd Zorion-Salon-ERP
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
 ```
 
-### 2. Environment Configuration
+### 3. Set up environment variables
+
+Copy the example environment file:
+
 ```bash
-cp .env.example .env
-php artisan key:generate
+copy .env.example .env
 ```
 
-Configure your database in `.env`:
+Edit `.env` and update the database URL:
+
 ```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=zorion_salon
-DB_USERNAME=root
-DB_PASSWORD=
+DATABASE_URL="postgresql://user:password@localhost:5432/zorion_salon_erp?schema=public"
+JWT_SECRET="your-secret-key-change-in-production"
 ```
 
-### 3. Database Setup
+### 4. Set up the database
+
+Run Prisma migrations to create the database schema:
+
 ```bash
-php artisan migrate
-php artisan db:seed --class=ZorionSalonSeeder
+npx prisma migrate dev --name init
 ```
 
-This seeds:
-- ✅ 17 salon services (with Ahmedabad pricing in ₹)
-- ✅ 3 stylists (Priya, Rajesh, Neha)
+Generate Prisma client:
 
-### 4. Create Admin Account
 ```bash
-php artisan erp:install
+npx prisma generate
 ```
 
-### 5. Start Development
+### 5. Seed the database
+
+Populate with sample data (admin user, services, etc.):
+
 ```bash
-composer dev
-# This runs: server, queue, logs, and vite concurrently
+npx prisma db seed
 ```
 
----
+Default admin credentials:
+- **Email**: `admin@zorion.com`
+- **Password**: `12345`
 
-## 💼 Salon Pricing Examples (NO GST)
+## Development
 
-| Service | Duration | Price (₹) |
-|---------|----------|-----------|
-| Men's Haircut | 30 min | 300 |
-| Women's Haircut | 45 min | 500 |
-| Full Hair Coloring | 120 min | 2,500 |
-| Keratin Treatment | 180 min | 4,000 |
-| Bridal Makeup | 120 min | 5,000 |
-| Hair Spa | 60 min | 800 |
-| Pedicure | 45 min | 600 |
+Start the development server:
 
-**All prices are final - NO GST ADDED**
-
----
-
-## 🗂️ Database Schema
-
-### Salon Tables
-- `salon_services` - Services offered
-- `stylists` - Salon staff with commission %
-- `salon_customers` - Customer records with loyalty points
-- `appointments` - Booking system with status tracking
-- `salon_invoices` - Billing WITHOUT GST
-
----
-
-## 🧪 Testing
-
-### Run Tests
 ```bash
-composer test          # Run Pest tests
-composer analyze       # PHPStan analysis
-composer insights      # Code quality insights
-composer format        # Format code with Pint
+npm run dev
 ```
 
-### Test Coverage
-- ✅ UserRepository (7 tests)
-- ✅ UserService (6 tests)
-- More tests pending for salon features
+Visit `http://localhost:3000` in your browser.
+
+## Building for Production
+
+```bash
+npm run build
+npm run preview
+```
+
+## Database Management
+
+### View database in Prisma Studio
+
+```bash
+npx prisma studio
+```
+
+### Create a new migration
+
+```bash
+npx prisma migrate dev --name your_migration_name
+```
+
+### Reset database (⚠️ destroys all data)
+
+```bash
+npx prisma migrate reset
+```
+
+## Default Users
+
+After seeding, the following users are available:
+
+| Email | Password | Role | Commission |
+|-------|----------|------|------------|
+| admin@zorion.com | 12345 | Admin | - |
+| priya@zorion.com | 12345 | Stylist | 30% |
+| raj@zorion.com | 12345 | Stylist | 25% |
+| reception@zorion.com | 12345 | Receptionist | - |
+
+## Project Structure
+
+```
+zorion-salon-erp/
+├── pages/              # Nuxt pages (routes)
+├── components/         # Vue components
+├── layouts/            # App layouts
+├── stores/             # Pinia stores
+├── middleware/         # Route middleware
+├── server/
+│   ├── api/           # API endpoints
+│   └── utils/         # Server utilities
+├── prisma/
+│   ├── schema.prisma  # Database schema
+│   └── seed.ts        # Seed data
+└── public/            # Static assets
+```
+
+## API Endpoints
+
+### Authentication
+- `POST /api/auth/login` - Login
+- `POST /api/auth/logout` - Logout
+- `GET /api/auth/me` - Get current user
+
+### Customers
+- `GET /api/customers` - List customers
+- `POST /api/customers` - Create customer
+- `GET /api/customers/:id` - Get customer
+- `PUT /api/customers/:id` - Update customer
+- `DELETE /api/customers/:id` - Delete customer (admin only)
+
+### Services
+- `GET /api/services` - List services
+- `POST /api/services` - Create service (admin only)
+- `PUT /api/services/:id` - Update service (admin only)
+
+### Appointments
+- `GET /api/appointments` - List appointments
+- `POST /api/appointments` - Create appointment
+- `PUT /api/appointments/:id` - Update appointment status
+
+### Invoices
+- `GET /api/invoices` - List invoices
+- `POST /api/invoices` - Create invoice
+- `GET /api/invoices/:id` - Get invoice
+- `PUT /api/invoices/:id` - Update payment status
+
+### Staff
+- `GET /api/staff` - List staff (admin only)
+- `POST /api/staff` - Create staff member (admin only)
+
+## Offline Support
+
+The app is built as a Progressive Web App (PWA) with offline capabilities:
+
+- Service worker caches static assets
+- IndexedDB for offline data storage
+- Background sync for failed requests
+- Installable on desktop and mobile devices
+
+## Tech Stack
+
+- **Frontend**: Nuxt 3, Vue 3, TypeScript
+- **Styling**: Tailwind CSS
+- **State Management**: Pinia
+- **Database**: PostgreSQL
+- **ORM**: Prisma
+- **Authentication**: JWT, bcrypt
+- **Validation**: Zod
+- **PWA**: @vite-pwa/nuxt
+
+## License
+
+MIT
+
+## Support
+
+For support, email support@zorion.com or visit our salon in Ahmedabad.
 
 ---
 
-## 📊 Code Statistics
-
-- **Lines of Code**: ~3,500+
-- **New Files**: 35+
-- **Models**: 9 (5 salon-specific)
-- **Repositories**: 2
-- **Services**: 2
-- **Middleware**: 3
-- **Tests**: 13
-- **Service Providers**: 3
-
----
-
-## 🚀 Next Steps
-
-1. **Run migrations** to create salon tables
-2. **Seed data** for services and stylists
-3. **Install dependencies** (Pest, PHPStan, PHPInsights)
-4. **Test appointment booking** workflow
-5. **Customize services** for your specific offerings
-
----
-
-## 📝 License
-
-MIT License - Free and Open Source
-
----
-
-## 🆘 Support
-
-For technical support or customizations, contact the development team.
-
-**Make Zorion Salon shine! ✨**
+Built with ❤️ for Zorion Salon, Ahmedabad
