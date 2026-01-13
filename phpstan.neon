@@ -1,0 +1,41 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 8
+    
+    paths:
+        - app
+        - config
+        - database
+        - routes
+
+    # Ignore specific directories
+    excludePaths:
+        - app/Console/Kernel.php
+        - bootstrap
+        - storage
+        - vendor
+        - node_modules
+
+    # Ignore specific errors (adjust as needed)
+    ignoreErrors:
+        # Filament dynamic properties
+        - '#Call to an undefined method Filament\\#'
+        - '#Access to an undefined property Filament\\#'
+        
+    # Check generic classes
+    checkGenericClassInNonGenericObjectType: false
+    
+    # Check missing iterator value type
+    checkMissingIterableValueType: false
+
+    # Report always true conditions
+    reportUnmatchedIgnoredErrors: false
+
+    # Universal object crates
+    universalObjectCratesClasses:
+        - stdClass
+
+    # Treat PHP Doc types as nullable
+    treatPhpDocTypesAsCertain: false

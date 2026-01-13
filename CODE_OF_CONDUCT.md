@@ -1,76 +1,197 @@
-# Contributor Covenant Code of Conduct
+# Zorion Salon - Code of Conduct
 
-## Our Pledge
+## Our Commitment
 
-In the interest of fostering an open and welcoming environment, we as
-contributors and maintainers pledge to making participation in our project and
-our community a harassment-free experience for everyone, regardless of age, body
-size, disability, ethnicity, sex characteristics, gender identity and expression,
-level of experience, education, socio-economic status, nationality, personal
-appearance, race, religion, or sexual identity and orientation.
+At **Zorion Salon, Ahmedabad**, we are committed to fostering a welcoming, inclusive, and professional environment for all our employees, stylists, customers, and contributors to our salon management system.
 
-## Our Standards
+We pledge to make participation in our workplace and our technical community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
-Examples of behavior that contributes to creating a positive environment
-include:
+---
 
-* Using welcoming and inclusive language
-* Being respectful of differing viewpoints and experiences
-* Gracefully accepting constructive criticism
-* Focusing on what is best for the community
-* Showing empathy towards other community members
+## Our Standards for Zorion Employees
 
-Examples of unacceptable behavior by participants include:
+### Expected Professional Behavior
 
-* The use of sexualized language or imagery and unwelcome sexual attention or
- advances
-* Trolling, insulting/derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or electronic
- address, without explicit permission
-* Other conduct which could reasonably be considered inappropriate in a
- professional setting
+**As Zorion Salon team members, we commit to:**
 
-## Our Responsibilities
+✅ **Customer Excellence**
+- Treating every customer with respect, dignity, and professionalism
+- Providing premium service quality that reflects Zorion's brand
+- Maintaining confidentiality of customer information
+- Being punctual and prepared for all appointments
 
-Project maintainers are responsible for clarifying the standards of acceptable
-behavior and are expected to take appropriate and fair corrective action in
-response to any instances of unacceptable behavior.
+✅ **Team Collaboration**
+- Using welcoming and inclusive language with colleagues
+- Being respectful of differing viewpoints and experiences
+- Gracefully accepting constructive criticism
+- Focusing on what is best for the salon and our customers
+- Showing empathy towards other team members
 
-Project maintainers have the right and responsibility to remove, edit, or
-reject comments, commits, code, wiki edits, issues, and other contributions
-that are not aligned to this Code of Conduct, or to ban temporarily or
-permanently any contributor for other behaviors that they deem inappropriate,
-threatening, offensive, or harmful.
+✅ **Professional Development**
+- Continuously improving technical skills and service quality
+- Sharing knowledge and mentoring junior staff
+- Participating in training and development programs
+- Staying updated with the latest trends and techniques
 
-## Scope
+✅ **Workplace Integrity**
+- Being honest and transparent in all business dealings
+- Properly handling cash, card, and UPI payments
+- Accurately recording appointments and services
+- Maintaining cleanliness and hygiene standards
 
-This Code of Conduct applies both within project spaces and in public spaces
-when an individual is representing the project or its community. Examples of
-representing a project or community include using an official project e-mail
-address, posting via an official social media account, or acting as an appointed
-representative at an online or offline event. Representation of a project may be
-further defined and clarified by project maintainers.
+### Unacceptable Behavior
+
+**The following behaviors are NOT tolerated at Zorion Salon:**
+
+❌ Harassment, intimidation, or discrimination of any kind  
+❌ Inappropriate comments related to gender, sexual orientation, disability, physical appearance, race, or religion  
+❌ Unwelcome sexual attention or advances  
+❌ Deliberate intimidation, stalking, or following  
+❌ Sustained disruption of salon operations or meetings  
+❌ Sharing confidential customer or business information  
+❌ Theft or dishonest handling of payments  
+❌ Gossiping about customers or colleagues  
+❌ Using salon resources for personal gain  
+❌ Arriving late or unprepared for appointments  
+
+---
+
+## Employee Responsibilities
+
+### Stylists & Beauticians
+
+- Maintain professional appearance and hygiene
+- Follow appointment schedules accurately
+- Provide accurate service time estimates
+- Use products and equipment responsibly
+- Keep workstation clean and organized
+- Record all services and payments properly in the system
+- Communicate any customer concerns to management
+
+### Front Desk & Reception
+
+- Greet all customers warmly and professionally
+- Manage appointments efficiently using the ERP system
+- Handle payments accurately (Cash/Card/UPI)
+- Maintain customer records with accuracy
+- Coordinate with stylists for optimal scheduling
+- Answer customer queries promptly
+
+### Management
+
+- Lead by example in following this code of conduct
+- Address violations fairly and promptly
+- Provide necessary training and resources
+- Foster a positive work environment
+- Ensure fair commission and compensation
+- Listen to employee feedback and concerns
+
+---
+
+## For Technical Contributors
+
+### Development Standards
+
+If you're contributing to the Zorion Salon ERP system:
+
+- Write clean, well-documented PHP code following Laravel best practices
+- Follow the repository pattern and service layer architecture
+- Include tests for new features (use Pest testing framework)
+- Run code quality checks (PHPStan, Pint) before submitting
+- Ensure all pricing remains WITHOUT GST
+- Maintain INR (₹) currency formatting
+- Test thoroughly before pushing changes
+
+### Code Review Process
+
+- Be respectful in code reviews
+- Provide constructive feedback
+- Focus on the code, not the person
+- Accept feedback gracefully
+- Collaborate to find the best solution
+
+---
+
+## Reporting Issues
+
+### For Workplace Issues
+
+If you experience or witness unacceptable behavior at Zorion Salon:
+
+1. **Immediate Safety Concerns**: Contact management immediately
+2. **HR Issues**: Speak with the Salon Manager or Owner
+3. **Anonymous Reports**: Use the suggestion box or email hr@zorionsalon.com
+
+### For Technical/System Issues
+
+- **Bugs**: Create an issue in the repository
+- **Feature Requests**: Discuss with the technical team
+- **Security Issues**: Email privately to tech@zorionsalon.com
+
+---
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported by contacting the project team at support@krayincrm.com. All
-complaints will be reviewed and investigated and will result in a response that
-is deemed necessary and appropriate to the circumstances. The project team is
-obligated to maintain confidentiality with regard to the reporter of an incident.
-Further details of specific enforcement policies may be posted separately.
+### Consequences of Violations
 
-Project maintainers who do not follow or enforce the Code of Conduct in good
-faith may face temporary or permanent repercussions as determined by other
-members of the project's leadership.
+Management reserves the right to take appropriate action for Code of Conduct violations:
 
-## Attribution
+**Warning System:**
+1. **First Offense**: Verbal warning and counseling
+2. **Second Offense**: Written warning and action plan
+3. **Third Offense**: Suspension or termination based on severity
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4,
-available at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html
+**Immediate Termination** may occur for:
+- Theft or financial dishonesty
+- Severe harassment or discrimination
+- Violence or threats
+- Repeated violations after warnings
 
-[homepage]: https://www.contributor-covenant.org
+### Investigation Process
 
-For answers to common questions about this code of conduct, see
-https://www.contributor-covenant.org/faq
+All complaints will be:
+- Reviewed promptly and fairly
+- Investigated thoroughly
+- Kept confidential to the extent possible
+- Resolved with appropriate action
+
+---
+
+## Our Values
+
+### Zorion Salon Core Values
+
+🌟 **Excellence**: We deliver premium salon services  
+🤝 **Respect**: We treat everyone with dignity  
+💚 **Integrity**: We are honest and transparent  
+🎓 **Growth**: We continuously learn and improve  
+💪 **Teamwork**: We support each other's success  
+😊 **Customer First**: We prioritize customer satisfaction  
+
+---
+
+## Scope
+
+This Code of Conduct applies to:
+
+- All Zorion Salon premises in Ahmedabad
+- Company events and gatherings
+- Online communication about Zorion business
+- Social media when representing Zorion
+- Customer interactions
+- Technical contributions to the ERP system
+- Training sessions and meetings
+
+---
+
+## Acknowledgment
+
+By working at Zorion Salon or contributing to our systems, you agree to abide by this Code of Conduct. We are committed to creating a positive, professional, and inclusive environment where everyone can thrive.
+
+**Together, we make Zorion Salon shine! ✨**
+
+---
+
+**Last Updated**: January 13, 2026  
+**Location**: Zorion Salon, Ahmedabad, Gujarat, India  
+**Contact**: contact@zorionsalon.com
