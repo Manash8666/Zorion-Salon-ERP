@@ -1,0 +1,34 @@
+/* Fonts moved to nuxt.config.ts */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-slate-800 bg-slate-50 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-400;
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-white/70 border border-white/40 shadow-glass;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-md bg-slate-900/80 border border-slate-700/50 shadow-glass;
+  }
+}

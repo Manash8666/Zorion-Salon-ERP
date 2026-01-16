@@ -60,7 +60,8 @@
 </template>
 
 <script setup lang="ts">
-import { useAuthStore } from '~/stores/auth'
+// @ts-nocheck - Nuxt auto-imports
+import { useAuthStore } from '~/stores/auth-store'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -75,8 +76,8 @@ const navigation = [
   { name: 'Staff', href: '/staff', icon: '👨‍💼' }
 ]
 
-const handleLogout = () => {
-  authStore.logout()
+const handleLogout = async () => {
+  await authStore.logout()
 }
 
 // Check authentication on mount

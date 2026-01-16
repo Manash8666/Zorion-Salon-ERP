@@ -64,21 +64,30 @@
     <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
       <h2 class="text-xl font-semibold text-gray-900 mb-4">Today's Appointments</h2>
       <div class="text-center py-12 text-gray-500">
-        <p class="text-sm">Connect to database to see upcoming appointments</p>
-        <p class="text-xs mt-2">Set up PostgreSQL and run migrations to get started</p>
+        <p class="text-sm">Connect Supabase to see upcoming appointments</p>
+        <p class="text-xs mt-2">Add your Supabase credentials to .env to get started</p>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useAuthStore } from '~/stores/auth'
+// @ts-nocheck - Nuxt auto-imports
+import { useAuthStore } from '~/stores/auth-store'
 
 definePageMeta({
   middleware: ['auth']
 })
 
 const authStore = useAuthStore()
+const router = useRouter()
+
+// Redirect to role-specific dashboard
+const role = authStore.userRole
+if (role === 'OWNER') router.push('/dashboard/owner')
+else if (role === 'ADMIN') router.push('/dashboard/admin')
+else if (role === 'RECEPTIONIST') router.push('/dashboard/reception')
+else if (role === 'EMPLOYEE') router.push('/dashboard/employee')
 
 const stats = ref([
   { name: 'Total Appointments', value: '--', icon: '📅', bgColor: 'bg-indigo-100' },
@@ -89,6 +98,6 @@ const stats = ref([
 
 // In a real app, fetch dashboard data here
 onMounted(() => {
-  // TODO: Fetch dashboard statistics from API
+  // Page redirects based on role; no data fetch needed here.
 })
 </script>

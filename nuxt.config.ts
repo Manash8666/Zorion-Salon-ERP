@@ -10,6 +10,8 @@ export default defineNuxtConfig({
     '@vite-pwa/nuxt'
   ],
 
+  // css: ['~/assets/css/main.css'],
+
   app: {
     head: {
       title: 'Zorion Salon ERP',
@@ -62,8 +64,16 @@ export default defineNuxtConfig({
   runtimeConfig: {
     jwtSecret: process.env.JWT_SECRET || 'zorion-salon-secret-key-change-in-production',
     databaseUrl: process.env.DATABASE_URL,
+    // Supabase server-side config
+    supabaseUrl: process.env.SUPABASE_URL,
+    supabaseServiceKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
     public: {
-      apiBase: process.env.API_BASE_URL || '/api'
+      apiBase: '', // can be overridden by NUXT_PUBLIC_API_BASE environment variable
+      wahaBase: process.env.WAHA_SERVER_URL || 'http://localhost:3001',
+      commsEndpoint: process.env.COMMS_ENDPOINT || 'http://127.0.0.1:3001/api/sendText',
+      // Supabase client-side config
+      supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+      supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     }
   }
 })

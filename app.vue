@@ -5,12 +5,17 @@
 </template>
 
 <script setup lang="ts">
-import { useAuthStore } from '~/stores/auth'
+// @ts-nocheck - Nuxt auto-imports
+import { useAuthStore } from '~/stores/auth-store'
+import '@fontsource/inter'
+import '@fontsource/outfit'
+import '@fontsource/plus-jakarta-sans'
+import '~/assets/css/main.css'
 
 const authStore = useAuthStore()
 
 // Initialize auth on app mount
-onMounted(() => {
-  authStore.initAuth()
+onMounted(async () => {
+  await authStore.initialize()
 })
 </script>

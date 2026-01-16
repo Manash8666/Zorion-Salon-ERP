@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-purple-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-ind igo-50 via-white to-purple-50 py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-md w-full space-y-8">
       <!-- Header -->
       <div class="text-center">
@@ -14,88 +14,64 @@
         </p>
       </div>
 
-      <!-- Login Form -->
-      <form class="mt-8 space-y-6 bg-white p-8 rounded-2xl shadow-xl" @submit.prevent="handleLogin">
-        <div v-if="error Message" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
-          {{ errorMessage }}
-        </div>
+      <!-- Login Type Toggle -->
+      <div class="flex bg-gray-100 rounded-lg p-1">
+        <button
+          @click="loginType = 'pin'"
+          :class="[
+            'flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all',
+            loginType === 'pin' 
+              ? 'bg-white text-indigo-600 shadow-sm' 
+              : 'text-gray-600 hover:text-gray-900'
+          ]"
+        >
+          🔐 Staff PIN
+        </button>
+        <button
+          @click="loginType = 'email'"
+          :class="[
+            'flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all',
+            loginType === 'email' 
+              ? 'bg-white text-indigo-600 shadow-sm' 
+              : 'text-gray-600 hover:text-gray-900'
+          ]"
+        >
+          ✉️ Owner Login
+        </button>
+      </div>
 
-        <div class="space-y-5">
-          <div>
-            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
-              Email address
-            </label>
-            <input
-              id="email"
-              v-model="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-              class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-              placeholder="admin@zorion.com"
-            />
-          </div>
+      <!-- Login Forms -->
+      <div class="bg-white p-8 rounded-2xl shadow-xl">
+        <PhoneLogin v-if="loginType === 'pin'" @success="handleLoginSuccess" />
+        <EmailLogin v-else @success="handleLoginSuccess" />
 
-          <div>
-            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
-              Password
-            </label>
-            <input
-              id="password"
-              v-model="password"
-              name="password"
-              type="password"
-              autocomplete="current-password"
-              required
-              class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-              placeholder="••••••••"
-            />
-          </div>
+        <div class="mt-6 text-center text-xs text-gray-500">
+          <p v-if="loginType === 'pin'">
+            Staff members: Use your phone number + 6-character PIN
+          </p>
+          <p v-else>
+            Owner: Use your Gmail address to login
+          </p>
         </div>
+      </div>
 
-        <div class="flex items-center justify-between">
-          <div class="flex items-center">
-            <input
-              id="remember-me"
-              v-model="rememberMe"
-              name="remember-me"
-              type="checkbox"
-              class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
-            />
-            <label for="remember-me" class="ml-2 block text-sm text-gray-700">
-              Remember me
-            </label>
-          </div>
+      <!-- Offline Indicator -->
+      <div v-if="!isOnline" class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+        <div class="flex items-center">
+          <span class="text-yellow-600 text-xs font-medium">
+            ⚠️ You're offline. Only cached logins will work.
+          </span>
         </div>
-
-        <div>
-          <button
-            type="submit"
-            :disabled="loading"
-            class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-          >
-            <span v-if="!loading">Sign in</span>
-            <span v-else class="flex items-center">
-              <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              Signing in...
-            </span>
-          </button>
-        </div>
-
-        <div class="text-center text-xs text-gray-500 mt-4">
-          <p>Default credentials: <strong>admin@zorion.com</strong> / <strong>12345</strong></p>
-        </div>
-      </form>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useAuthStore } from '~/stores/auth'
+// @ts-nocheck - Nuxt auto-imports
+import PhoneLogin from '~/components/PhoneLogin.vue'
+import EmailLogin from '~/components/EmailLogin.vue'
+import { useAuthStore } from '~/stores/auth-store'
 
 definePageMeta({
   layout: false
@@ -104,31 +80,22 @@ definePageMeta({
 const authStore = useAuthStore()
 const router = useRouter()
 
-const email = ref('admin@zorion.com')
-const password = ref('12345')
-const rememberMe = ref(true)
-const loading = ref(false)
-const errorMessage = ref('')
+const loginType = ref<'pin' | 'email'>('pin')
+const isOnline = ref(navigator.onLine)
 
-const handleLogin = async () => {
-  loading.value = true
-  errorMessage.value = ''
-
-  const result = await authStore.login(email.value, password.value)
-
-  loading.value = false
-
-  if (result.success) {
-    router.push('/')
-  } else {
-    errorMessage.value = result.message || 'Login failed. Please check your credentials.'
-  }
+// Handle successful login
+const handleLoginSuccess = (user: any) => {
+  router.push(authStore.dashboardRoute)
 }
 
-// Redirect if already logged in
+// Update online status
 onMounted(() => {
+  window.addEventListener('online', () => isOnline.value = true)
+  window.addEventListener('offline', () => isOnline.value = false)
+
+  // Redirect if already logged in
   if (authStore.isAuthenticated) {
-    router.push('/')
+    router.push(authStore.dashboardRoute)
   }
 })
 </script>
